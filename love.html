@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Breach Detected</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 3em;
+    animation: glitch 0.5s infinite alternate;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 2px red; }
+    100% { text-shadow: -2px -2px cyan; }
+}
+
+#console {
+    padding: 20px;
+    font-size: 18px;
+    height: 60vh;
+    overflow: hidden;
+    white-space: pre-wrap;
+}
+
+button {
+    display: block;
+    margin: 30px auto;
+    padding: 15px 30px;
+    font-size: 18px;
+    border: 2px solid #00ff00;
+    background: black;
+    color: #00ff00;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00ff00;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚠️ SYSTEM BREACH DETECTED ⚠️</h1>
+
+<div id="console"></div>
+
+<button onclick="revealJoke()">Stop Hack</button>
+
+<script>
+const messages = [
+    "Connecting to remote server...",
+    "Bypassing firewall...",
+    "Accessing camera...",
+    "Downloading private data...",
+    "Uploading memes to Facebook...",
+    "Sending embarrassing photos to friends...",
+    "Installing 1,000 viruses...",
+    "Deleting system32...",
+    "Just kidding 😎"
+];
+
+let i = 0;
+function typeEffect() {
+    if (i < messages.length) {
+        document.getElementById("console").innerHTML += messages[i] + "\n";
+        i++;
+        setTimeout(typeEffect, 1000);
+    }
+}
+
+typeEffect();
+
+function revealJoke() {
+    document.body.innerHTML = `
+        <div style="text-align:center; margin-top:100px; color:white;">
+            <h1>😂 YOU GOT PRANKED 😂</h1>
+            <p>No hacking happened. You're safe!</p>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
